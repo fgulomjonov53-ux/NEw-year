@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#061325" />
+  <meta name="color-scheme" content="dark" />
+  <title>40 tilda Yangi yil tabrigi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-core: #17415c;
+      --bg-mid: #0c233a;
+      --bg-edge: #050f1e;
+      --accent-main: #c82348;
+      --accent-hover: #e0335b;
+      --gold: #ffd97d;
+      --gold-soft: #ffefc2;
+      --text-soft: #e9f2ff;
+      --text-muted: #bdd3ee;
+      --input-bg: rgba(7, 22, 41, 0.82);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050f1e radial-gradient(circle at 50% 42%, var(--bg-core), var(--bg-mid) 46%, var(--bg-edge) 86%);
+      color: #fff;
+      font-family: var(--sans);
+      user-select: none;
+    }
+
+    #c {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #c:active {
+      cursor: grabbing;
+    }
+
+    /* Sound toggle */
+    #snd {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 217, 125, 0.38);
+      background: rgba(6, 19, 37, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.4s ease;
+    }
+
+    #snd:hover {
+      background: rgba(200, 35, 72, 0.48);
+      transform: scale(1.06);
+    }
+
+    #snd.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.85);
+    }
+
+    #snd svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Creator panel */
+    #creator-wrap {
+      position: fixed;
+      inset: auto 0 0 0;
+      display: flex;
+      justify-content: center;
+      padding: 0 18px clamp(24px, 5vh, 44px);
+      z-index: 25;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #creator-wrap.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(24px);
+    }
+
+    .card {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(12, 35, 58, 0.62), rgba(5, 15, 30, 0.88));
+      border: 1px solid rgba(255, 217, 125, 0.26);
+      border-radius: 24px;
+      padding: 24px 22px 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 217, 125, 0.12);
+    }
+
+    .card h1 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(30px, 6.2vw, 40px);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      color: var(--gold-soft);
+      text-shadow: 0 0 26px rgba(255, 217, 125, 0.5), 0 1px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .card .subtitle {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text-soft);
+      opacity: 0.92;
+    }
+
+    #form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #who {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 217, 125, 0.44);
+      background: var(--input-bg);
+      color: #fff;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 27px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #who::placeholder {
+      color: rgba(233, 242, 255, 0.52);
+      font-size: 20px;
+    }
+
+    #who:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 217, 125, 0.2), 0 0 24px rgba(255, 217, 125, 0.28);
+    }
+
+    #err {
+      min-height: 18px;
+      font-size: 13px;
+      color: #ff9cb0;
+      margin: -2px 0 0;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      background: var(--accent-main);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 36px rgba(200, 35, 72, 0.4);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 0 44px rgba(224, 51, 91, 0.58);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .soft {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .soft:hover {
+      background: rgba(255, 255, 255, 0.19);
+      transform: translateY(-1px);
+    }
+
+    #done {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    #done.show {
+      display: flex;
+    }
+
+    .url-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 217, 125, 0.3);
+      background: var(--input-bg);
+      color: var(--gold-soft);
+      font-size: 13px;
+      text-align: center;
+      outline: none;
+      user-select: all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-top: 2px;
+      transition: color 0.2s ease;
+    }
+
+    .link-btn:hover {
+      color: #fff;
+    }
+
+    /* Intro overlay (Personal Greeting mode) */
+    #intro {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 30;
+      background: radial-gradient(circle at 50% 42%, rgba(23, 65, 92, 0.58), rgba(5, 15, 30, 0.86) 76%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-name {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(60px, 14vw, 122px);
+      line-height: 0.98;
+      color: #fff;
+      text-shadow: 0 0 38px rgba(255, 217, 125, 0.72), 0 4px 20px rgba(0, 0, 0, 0.85);
+      animation: floatSoft 3.6s ease-in-out infinite;
+      word-break: break-word;
+    }
+
+    #intro-sub {
+      margin: 18px 0 34px;
+      max-width: 620px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(22px, 3.8vw, 31px);
+      line-height: 1.38;
+      color: var(--gold-soft);
+      text-shadow: 0 0 22px rgba(255, 217, 125, 0.45), 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    #open {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 46px;
+      background: var(--accent-main);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 0 45px rgba(200, 35, 72, 0.52);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #open:hover {
+      background: var(--accent-hover);
+      transform: scale(1.04);
+      box-shadow: 0 0 58px rgba(224, 51, 91, 0.72);
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Interactive scene UI */
+    #scene-ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 18px 22px;
+      transition: opacity 0.5s ease;
+    }
+
+    #scene-ui.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #top-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    #phase-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(6, 19, 37, 0.62);
+      border: 1px solid rgba(255, 217, 125, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .phase-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .phase-btn.active {
+      background: var(--accent-main);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(200, 35, 72, 0.45);
+    }
+
+    #hint {
+      font-size: 13.5px;
+      color: rgba(233, 242, 255, 0.86);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      letter-spacing: 0.02em;
+      transition: opacity 0.4s ease;
+    }
+
+    #bottom-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    #cap {
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 22px;
+      border-radius: 20px;
+      background: rgba(6, 19, 37, 0.66);
+      border: 1px solid rgba(255, 217, 125, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #cap.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #say {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(23px, 4.8vw, 33px);
+      line-height: 1.12;
+      color: var(--gold-soft);
+      text-shadow: 0 0 22px rgba(255, 217, 125, 0.55);
+    }
+
+    #lang {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    #final-tag {
+      max-width: 640px;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(16px, 2.8vw, 20px);
+      line-height: 1.35;
+      color: var(--gold-soft);
+      text-shadow: 0 0 18px rgba(255, 217, 125, 0.45), 0 1px 10px rgba(0, 0, 0, 0.7);
+      padding: 0 12px;
+    }
+
+    #own {
+      pointer-events: auto;
+      color: rgba(233, 242, 255, 0.9);
+      font-size: 13.5px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px;
+      transition: color 0.2s ease;
+    }
+
+    #own:hover {
+      color: var(--gold-soft);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(200, 35, 72, 0.94);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <!-- Sound toggle -->
+  <button id="snd" class="hidden" type="button" aria-label="Ovozni yoqish yoki o‘chirish" aria-pressed="true">
+    <svg id="snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="snd-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Creator View -->
+  <div id="creator-wrap">
+    <div class="card">
+      <h1>40 tilda Yangi yil tabrigi</h1>
+      <p class="subtitle" id="card-sub">Ism yozing — tabrik so‘zlari 3D archa va uning ismiga aylanadi</p>
+
+      <form id="form" novalidate>
+        <input id="who" type="text" maxlength="16" placeholder="Tabriklanuvchi ismi" autocomplete="off" />
+        <p id="err" role="alert"></p>
+        <button class="btn" type="submit">Havola yaratish</button>
+      </form>
+
+      <div id="done">
+        <input id="url" class="url-box" type="text" readonly />
+        <button id="copy" class="btn" type="button">Havolani nusxalash</button>
+        <div class="share-row">
+          <a id="tg" class="soft" target="_blank" rel="noopener">Telegram</a>
+          <a id="wa" class="soft" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <button id="look" class="soft" type="button" style="width:100%">Ko‘rish</button>
+        <button id="again" class="link-btn" type="button">Boshqa ism kiritish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro Overlay for Personal New Year Greeting -->
+  <div id="intro" class="hidden">
+    <h2 id="intro-name">Aziz do‘stim</h2>
+    <p id="intro-sub">Kelayotgan yangi yilingiz bilan tabriklayman! Doimo sog‘-salomat bo‘ling! Qalbingizdan nur, yuzingizdan quvonch arimasin!</p>
+    <button id="open" type="button">Tabrikni ochish</button>
+  </div>
+
+  <!-- Interactive Scene HUD -->
+  <div id="scene-ui" class="hidden">
+    <div id="top-hint">
+      <div id="phase-pill" role="tablist" aria-label="3D shakl">
+        <button class="phase-btn active" data-mode="tree" type="button">Archa</button>
+        <button class="phase-btn" data-mode="swirl" type="button">Koinot</button>
+        <button class="phase-btn" data-mode="name" type="button">Ism</button>
+      </div>
+      <div id="hint">Istalgan so‘zga bosing • Aylantirish uchun suring</div>
+    </div>
+
+    <div id="bottom-hud">
+      <div id="cap">
+        <div id="say">Yangi yilingiz muborak!</div>
+        <div id="lang">O‘zbekcha</div>
+      </div>
+      <div id="final-tag">Kelayotgan yangi yilingiz bilan tabriklayman! Doimo sog‘-salomat bo‘ling! Qalbingizdan nur, yuzingizdan quvonch arimasin!</div>
+      <button id="own" type="button">Shunday tabrik yaratish</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const PHRASES = [
+        ["Yangi yilingiz muborak!", "O‘zbekcha"],
+        ["С Новым годом!", "Русский"],
+        ["Жаңа жылыңызбен!", "Қазақша"],
+        ["Happy New Year!", "English"],
+        ["Bonne année!", "Français"],
+        ["Buon anno!", "Italiano"],
+        ["明けましておめでとう", "日本語"],
+        ["¡Feliz Año Nuevo!", "Español"],
+        ["Mutlu yıllar!", "Türkçe"],
+        ["Frohes neues Jahr!", "Deutsch"],
+        ["새해 복 많이 받으세요", "한국어"],
+        ["Жаңы жылыңыз менен!", "Кыргызча"],
+        ["Соли нав муборак!", "Тоҷикӣ"],
+        ["Яңа ел белән!", "Татарча"],
+        ["Yeni iliniz mübarək!", "Azərbaycanca"],
+        ["З Новим роком!", "Українська"],
+        ["З Новым годам!", "Беларуская"],
+        ["新年快乐！", "中文"],
+        ["سنة جديدة سعيدة!", "العربية"],
+        ["سال نو مبارک!", "فارسی"],
+        ["გილოცავთ ახალ წელს!", "ქართული"],
+        ["Շնորհավոր Ամանոր!", "Հայերեն"],
+        ["Feliz Ano Novo!", "Português"],
+        ["Szczęśliwego Nowego Roku!", "Polski"],
+        ["Šťastný nový rok!", "Čeština"],
+        ["Честита Нова година!", "Български"],
+        ["Срећна Нова година!", "Српски"],
+        ["La mulți ani!", "Română"],
+        ["Boldog új évet!", "Magyar"],
+        ["Gelukkig nieuwjaar!", "Nederlands"],
+        ["Gott nytt år!", "Svenska"],
+        ["Godt nytt år!", "Norsk"],
+        ["Hyvää uutta vuotta!", "Suomi"],
+        ["Head uut aastat!", "Eesti"],
+        ["Laimīgu Jauno gadu!", "Latviešu"],
+        ["Laimingų Naujųjų metų!", "Lietuvių"],
+        ["Καλή Χρονιά!", "Ελληνικά"],
+        ["สวัสดีปีใหม่!", "ไทย"],
+        ["Selamat Tahun Baru!", "Bahasa Indonesia"],
+        ["Heri ya Mwaka Mpya!", "Kiswahili"]
+      ];
+
+      // Base64URL UTF-8 helpers
+      function encodeName(name) {
+        try {
+          const bytes = new TextEncoder().encode(name);
+          let bin = "";
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        } catch {
+          return encodeURIComponent(name);
+        }
+      }
+
+      function decodeName(token) {
+        try {
+          const b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+          const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+          const bin = atob(b64 + pad);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new TextDecoder().decode(bytes);
+        } catch {
+          return "";
+        }
+      }
+
+      function isValidName(str) {
+        if (!str) return false;
+        if (str.length > 16) return false;
+        return /^[\p{L}\s'\-ʻʼ’]+$/u.test(str);
+      }
+
+      // Festive winter music-box synthesizer (no external MP3 needed)
+      class AmbientMusic {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.timer = null;
+          this.enabled = true;
+          this.step = 0;
+          // Bright wintry Gmaj7 -> Em7 -> Cmaj7 -> D6 progression
+          this.chords = [
+            [196.00, 246.94, 293.66, 369.99, 493.88],
+            [164.81, 196.00, 246.94, 293.66, 392.00],
+            [130.81, 196.00, 246.94, 329.63, 392.00],
+            [146.83, 220.00, 293.66, 369.99, 440.00]
+          ];
+        }
+
+        ensureCtx() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = this.enabled ? 0.14 : 0;
+            this.master.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+
+        playNote(freq, duration, delay = 0, gainPeak = 0.22, type = "sine") {
+          if (!this.ctx || !this.master) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.master);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        }
+
+        start() {
+          if (!this.ensureCtx()) return;
+          if (this.timer) return;
+          const tick = () => {
+            if (!this.enabled) return;
+            const chord = this.chords[Math.floor(this.step / 8) % this.chords.length];
+            const idx = this.step % 8;
+            if (idx === 0) {
+              this.playNote(chord[0], 3.8, 0, 0.19, "sine");
+              this.playNote(chord[1], 3.4, 0.1, 0.1, "triangle");
+            }
+            const note = chord[(idx + Math.floor(idx / 2)) % chord.length];
+            const octave = idx === 2 || idx === 5 || idx === 7 ? 2 : 1;
+            this.playNote(note * octave, 2.0, 0, 0.16, "sine");
+            if (idx === 3 || idx === 7) {
+              this.playNote(note * 2, 1.4, 0.06, 0.06, "triangle");
+            }
+            this.step++;
+          };
+          tick();
+          this.timer = setInterval(tick, 480);
+        }
+
+        toggle() {
+          this.enabled = !this.enabled;
+          if (this.enabled) {
+            this.ensureCtx();
+            this.start();
+          }
+          if (this.master && this.ctx) {
+            this.master.gain.setTargetAtTime(this.enabled ? 0.14 : 0.0001, this.ctx.currentTime, 0.18);
+          }
+          return this.enabled;
+        }
+      }
+
+      const music = new AmbientMusic();
+
+      // DOM refs
+      const canvas = document.getElementById("c");
+      const ctx = canvas.getContext("2d");
+      const creatorWrap = document.getElementById("creator-wrap");
+      const cardSub = document.getElementById("card-sub");
+      const form = document.getElementById("form");
+      const whoInput = document.getElementById("who");
+      const errEl = document.getElementById("err");
+      const doneEl = document.getElementById("done");
+      const urlInput = document.getElementById("url");
+      const copyBtn = document.getElementById("copy");
+      const tgLink = document.getElementById("tg");
+      const waLink = document.getElementById("wa");
+      const lookBtn = document.getElementById("look");
+      const againBtn = document.getElementById("again");
+
+      const introEl = document.getElementById("intro");
+      const introName = document.getElementById("intro-name");
+      const openBtn = document.getElementById("open");
+
+      const sceneUi = document.getElementById("scene-ui");
+      const phaseBtns = Array.from(document.querySelectorAll(".phase-btn"));
+      const hintEl = document.getElementById("hint");
+      const capEl = document.getElementById("cap");
+      const sayEl = document.getElementById("say");
+      const langEl = document.getElementById("lang");
+      const ownBtn = document.getElementById("own");
+      const sndBtn = document.getElementById("snd");
+      const sndOnIcon = document.getElementById("snd-on");
+      const sndOffIcon = document.getElementById("snd-off");
+      const toastEl = document.getElementById("toast");
+
+      let W = 0, H = 0, DPR = 1;
+      let currentName = "Aziz do‘stim";
+      let appView = "creator"; // creator | intro | scene
+      let shapeMode = "tree"; // tree | swirl | name
+      let autoMorphTimer = null;
+      let capTimer = null;
+      let toastTimer = null;
+
+      // Camera rotation & zoom
+      let rotY = 0;
+      let rotX = -0.05;
+      let targetRotY = 0;
+      let targetRotX = -0.05;
+      let zoom = 1;
+      let targetZoom = 1;
+      let dragging = false;
+      let dragMoved = false;
+      let lastX = 0, lastY = 0;
+      let hoveredId = -1;
+      let selectedId = -1;
+
+      // Word particles (3D) + falling snow
+      const COUNT = 200;
+      const SNOW_COUNT = 120;
+      const particles = [];
+      const snow = [];
+      let renderedHits = [];
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      // 3D festive spiral New Year tree (cone silhouette)
+      function generateTreeTargets(n) {
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const u = i / n; // 0 = top, 1 = bottom
+          const turns = 11.5;
+          const angle = u * turns * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+          const y = (u - 0.5) * 380; // -190 (top) to +190 (bottom)
+          // Tiered pine-tree radius profile
+          const tier = 1 + 0.14 * Math.sin(u * Math.PI * 10);
+          const radius = (8 + Math.pow(u, 0.92) * 185) * tier * (0.88 + Math.random() * 0.22);
+          pts.push({
+            x: Math.cos(angle) * radius,
+            y: y + 10,
+            z: Math.sin(angle) * radius
+          });
+        }
+        return pts;
+      }
+
+      function generateSwirlTargets(n) {
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const u = Math.random();
+          const v = Math.random();
+          const theta = 2 * Math.PI * u;
+          const phi = Math.acos(2 * v - 1);
+          const r = 150 + Math.random() * 210;
+          pts.push({
+            x: r * Math.sin(phi) * Math.cos(theta) * 1.25,
+            y: r * Math.sin(phi) * Math.sin(theta) * 0.85,
+            z: r * Math.cos(phi)
+          });
+        }
+        return pts;
+      }
+
+      function generateNameTargets(name, n) {
+        const off = document.createElement("canvas");
+        const ow = 900;
+        const oh = 260;
+        off.width = ow;
+        off.height = oh;
+        const octx = off.getContext("2d");
+        octx.fillStyle = "#fff";
+        const display = (name || "2027").trim();
+        let fontSize = 175;
+        octx.font = `italic 600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+        while (octx.measureText(display).width > ow * 0.88 && fontSize > 60) {
+          fontSize -= 8;
+          octx.font = `italic 600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+        }
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText(display, ow / 2, oh / 2);
+
+        const data = octx.getImageData(0, 0, ow, oh).data;
+        const hits = [];
+        const step = 6;
+        for (let y = 0; y < oh; y += step) {
+          for (let x = 0; x < ow; x += step) {
+            if (data[(y * ow + x) * 4 + 3] > 140) {
+              hits.push({
+                x: (x - ow / 2) * 0.72,
+                y: (y - oh / 2) * 0.72,
+                z: (Math.random() - 0.5) * 46
+              });
+            }
+          }
+        }
+        if (hits.length === 0) return generateTreeTargets(n);
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const p = hits[Math.floor((i / n) * hits.length + Math.random() * 5) % hits.length];
+          pts.push({
+            x: p.x + (Math.random() - 0.5) * 6,
+            y: p.y + (Math.random() - 0.5) * 6,
+            z: p.z + (Math.random() - 0.5) * 14
+          });
+        }
+        return pts;
+      }
+
+      function initParticles() {
+        particles.length = 0;
+        snow.length = 0;
+        const treePts = generateTreeTargets(COUNT);
+        const swirlPts = generateSwirlTargets(COUNT);
+        const namePts = generateNameTargets(currentName, COUNT);
+
+        const festivePalette = [
+          { h: 43, s: 96, l: 78 },   // warm champagne gold
+          { h: 48, s: 98, l: 84 },   // bright gold
+          { h: 152, s: 58, l: 72 },  // soft pine emerald
+          { h: 205, s: 75, l: 88 },  // frosty ice blue
+          { h: 350, s: 82, l: 78 },  // soft ruby ornament
+          { h: 0, s: 0, l: 96 }      // crisp snow white
+        ];
+
+        for (let i = 0; i < COUNT; i++) {
+          const [text, lang] = PHRASES[i % PHRASES.length];
+          const c = festivePalette[i % festivePalette.length];
+          particles.push({
+            id: i,
+            text,
+            lang,
+            x: treePts[i].x,
+            y: treePts[i].y,
+            z: treePts[i].z,
+            tree: treePts[i],
+            swirl: swirlPts[i],
+            name: namePts[i],
+            size: i < PHRASES.length ? 15 + Math.random() * 3.5 : 10.5 + Math.random() * 4.5,
+            phase: Math.random() * Math.PI * 2,
+            color: c
+          });
+        }
+
+        for (let i = 0; i < SNOW_COUNT; i++) {
+          snow.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.9 + Math.random() * 2.4,
+            speed: 0.025 + Math.random() * 0.055,
+            drift: 0.4 + Math.random() * 1.1,
+            phase: Math.random() * Math.PI * 2,
+            isGold: Math.random() < 0.22
+          });
+        }
+      }
+
+      function rebuildNameTargets() {
+        const namePts = generateNameTargets(currentName, COUNT);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].name = namePts[i];
+        }
+      }
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      function setShapeMode(mode) {
+        shapeMode = mode;
+        phaseBtns.forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.mode === mode);
+        });
+        if (mode === "name") {
+          targetRotX = -0.02;
+          targetRotY = 0;
+        }
+      }
+
+      function updateView(view) {
+        appView = view;
+        creatorWrap.classList.toggle("hidden", view !== "creator");
+        introEl.classList.toggle("hidden", view !== "intro");
+        sceneUi.classList.toggle("hidden", view !== "scene");
+        sndBtn.classList.toggle("hidden", view !== "scene");
+
+        clearInterval(autoMorphTimer);
+        if (view === "creator") {
+          setShapeMode("tree");
+          targetZoom = Math.min(0.95, Math.max(0.62, W / 860));
+          capEl.classList.remove("show");
+        } else if (view === "intro") {
+          introName.textContent = currentName;
+          setShapeMode("tree");
+          targetZoom = Math.min(1.0, Math.max(0.65, W / 740));
+        } else if (view === "scene") {
+          setShapeMode("tree");
+          targetZoom = Math.min(1.06, Math.max(0.66, W / 720));
+          const seq = ["tree", "swirl", "name"];
+          let idx = 0;
+          autoMorphTimer = setInterval(() => {
+            if (!dragging && selectedId === -1) {
+              idx = (idx + 1) % seq.length;
+              setShapeMode(seq[idx]);
+            }
+          }, 7200);
+        }
+      }
+
+      function showCaption(p) {
+        selectedId = p.id;
+        sayEl.textContent = p.text;
+        langEl.textContent = p.lang;
+        capEl.classList.add("show");
+        hintEl.style.opacity = "0";
+        clearTimeout(capTimer);
+        capTimer = setTimeout(() => {
+          capEl.classList.remove("show");
+          selectedId = -1;
+          hintEl.style.opacity = "1";
+        }, 4200);
+      }
+
+      function drawTreeStar(cx, cy, t, fov, cosY, sinY, cosX, sinX) {
+        const y0 = -196;
+        const z0 = 0;
+        const y1 = y0 * cosX - z0 * sinX;
+        const z2 = z0 * cosX + y0 * sinX;
+        const sc = fov / (fov + z2 + 430);
+        if (sc <= 0.1) return;
+        const sx = cx;
+        const sy = cy + y1 * sc * zoom;
+        const pulse = 1 + Math.sin(t * 3.1) * 0.12;
+        const outer = 16 * sc * zoom * pulse;
+        const inner = 6.5 * sc * zoom * pulse;
+
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(Math.sin(t * 0.9) * 0.08);
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? outer : inner;
+          const a = -Math.PI / 2 + (i * Math.PI) / 5;
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.shadowColor = "rgba(255, 224, 130, 0.95)";
+        ctx.shadowBlur = 26;
+        ctx.fillStyle = "#ffe899";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Render loop
+      let t0 = performance.now();
+      function animate(now) {
+        const t = (now - t0) * 0.001;
+        ctx.clearRect(0, 0, W, H);
+
+        // Smooth camera
+        if (!dragging) {
+          if (shapeMode === "name") {
+            targetRotY = Math.sin(t * 0.35) * 0.22;
+            targetRotX = Math.sin(t * 0.25) * 0.05;
+          } else {
+            targetRotY += 0.0038;
+          }
+        }
+        rotY += (targetRotY - rotY) * 0.08;
+        rotX += (targetRotX - rotX) * 0.08;
+        zoom += (targetZoom - zoom) * 0.07;
+
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+
+        const cx = W * 0.5;
+        const cy = appView === "creator" ? H * 0.35 : H * 0.46;
+        const fov = 580;
+
+        // Falling snowflakes & golden sparkles
+        for (let i = 0; i < snow.length; i++) {
+          const s = snow[i];
+          const py = ((s.y + t * s.speed) % 1.06 - 0.03) * H;
+          const px = ((s.x * W) + Math.sin(t * s.drift + s.phase) * 26 + W) % W;
+          const twinkle = 0.28 + 0.5 * (0.5 + 0.5 * Math.sin(t * 2.2 + s.phase));
+          ctx.beginPath();
+          ctx.arc(px, py, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.isGold
+            ? `rgba(255, 224, 130, ${(twinkle * 0.9).toFixed(3)})`
+            : `rgba(233, 244, 255, ${(twinkle * 0.78).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // Update and project word particles
+        const projected = [];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const target = shapeMode === "tree" ? p.tree : shapeMode === "swirl" ? p.swirl : p.name;
+          p.x += (target.x - p.x) * 0.055;
+          p.y += (target.y - p.y) * 0.055;
+          p.z += (target.z - p.z) * 0.055;
+
+          const floatY = Math.sin(t * 1.4 + p.phase) * 2.6;
+          const x0 = p.x;
+          const y0 = p.y + floatY;
+          const z0 = p.z;
+
+          const x1 = x0 * cosY - z0 * sinY;
+          const z1 = z0 * cosY + x0 * sinY;
+          const y1 = y0 * cosX - z1 * sinX;
+          const z2 = z1 * cosX + y0 * sinX;
+
+          const sc = fov / (fov + z2 + 430);
+          if (sc <= 0.1) continue;
+
+          projected.push({
+            p,
+            sx: cx + x1 * sc * zoom,
+            sy: cy + y1 * sc * zoom,
+            z: z2,
+            sc
+          });
+        }
+
+        // Sort far-to-near
+        projected.sort((a, b) => b.z - a.z);
+        renderedHits = [];
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i < projected.length; i++) {
+          const item = projected[i];
+          const { p, sx, sy, sc } = item;
+          if (sx < -140 || sx > W + 140 || sy < -60 || sy > H + 60) continue;
+
+          const isSelected = p.id === selectedId;
+          const isHovered = p.id === hoveredId;
+          const fs = Math.max(9, Math.min(32, p.size * sc * zoom * (isSelected ? 1.45 : isHovered ? 1.25 : 1)));
+          const alpha = Math.max(0.2, Math.min(1, (sc - 0.34) * 1.38 + (isSelected || isHovered ? 0.45 : 0)));
+
+          ctx.font = `italic 600 ${fs.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
+          if (isSelected || isHovered || sc > 0.92) {
+            ctx.shadowColor = isSelected ? "rgba(255, 255, 255, 0.95)" : "rgba(255, 217, 125, 0.65)";
+            ctx.shadowBlur = isSelected ? 20 : isHovered ? 14 : 9;
+          } else {
+            ctx.shadowBlur = 0;
+          }
+          ctx.fillStyle = isSelected
+            ? "#ffffff"
+            : `hsla(${p.color.h}, ${p.color.s}%, ${p.color.l}%, ${alpha.toFixed(3)})`;
+          ctx.fillText(p.text, sx, sy);
+
+          const wApprox = Math.max(36, p.text.length * fs * 0.42);
+          renderedHits.push({ p, sx, sy, hw: wApprox * 0.55, hh: fs * 0.7 });
+        }
+        ctx.shadowBlur = 0;
+
+        // Golden star on top of the New Year tree
+        if (shapeMode === "tree") {
+          drawTreeStar(cx, cy, t, fov, cosY, sinY, cosX, sinX);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      // Pointer & wheel interaction
+      function pickParticle(clientX, clientY) {
+        for (let i = renderedHits.length - 1; i >= 0; i--) {
+          const h = renderedHits[i];
+          if (Math.abs(clientX - h.sx) <= h.hw && Math.abs(clientY - h.sy) <= h.hh) {
+            return h.p;
+          }
+        }
+        return null;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        dragMoved = false;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (dragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+          targetRotY += dx * 0.0065;
+          targetRotX = Math.max(-0.85, Math.min(0.85, targetRotX + dy * 0.005));
+          lastX = e.clientX;
+          lastY = e.clientY;
+        } else if (appView === "scene") {
+          const hit = pickParticle(e.clientX, e.clientY);
+          hoveredId = hit ? hit.id : -1;
+          canvas.style.cursor = hit ? "pointer" : "grab";
+        }
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        if (dragging && !dragMoved && appView === "scene") {
+          const hit = pickParticle(e.clientX, e.clientY);
+          if (hit) showCaption(hit);
+        }
+        dragging = false;
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        if (appView !== "scene") return;
+        e.preventDefault();
+        targetZoom = Math.max(0.55, Math.min(1.65, targetZoom - e.deltaY * 0.001));
+      }, { passive: false });
+
+      // Creator Form Handlers
+      function isServerMode() {
+        return window.location.protocol === "http:" || window.location.protocol === "https:";
+      }
+
+      function buildShareUrl(name) {
+        const token = encodeName(name);
+        if (isServerMode() && !window.location.hostname.includes("googleusercontent")) {
+          return `${window.location.origin}/${token}`;
+        }
+        const base = window.location.href.split("#")[0];
+        return `${base}#/${token}`;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = whoInput.value.trim();
+        if (!raw) {
+          errEl.textContent = "Avval ismni yozing";
+          whoInput.focus();
+          return;
+        }
+        if (!isValidName(raw)) {
+          errEl.textContent = "Faqat harflar, bo‘shliq va chiziqcha (16 tagacha)";
+          whoInput.focus();
+          return;
+        }
+        errEl.textContent = "";
+        currentName = raw;
+        rebuildNameTargets();
+        const shareUrl = buildShareUrl(raw);
+        urlInput.value = shareUrl;
+        const msg = encodeURIComponent(`Bu Yangi yil tabrigi siz uchun, ${raw}! Ovozni yoqib oching.`);
+        const encUrl = encodeURIComponent(shareUrl);
+        tgLink.href = `https://t.me/share/url?url=${encUrl}&text=${msg}`;
+        waLink.href = `https://wa.me/?text=${msg}%20${encUrl}`;
+
+        cardSub.textContent = "Tayyor! Havolani yuboring va ovozni yoqishni so‘rang";
+        form.style.display = "none";
+        doneEl.classList.add("show");
+        setShapeMode("name");
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const val = urlInput.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => {
+            showToast("Havola nusxalandi");
+            copyBtn.textContent = "Nusxalandi ✓";
+            setTimeout(() => (copyBtn.textContent = "Havolani nusxalash"), 2200);
+          }).catch(() => fallbackCopy(val));
+        } else {
+          fallbackCopy(val);
+        }
+      });
+
+      function fallbackCopy(val) {
+        urlInput.select();
+        try {
+          document.execCommand("copy");
+          showToast("Havola nusxalandi");
+          copyBtn.textContent = "Nusxalandi ✓";
+          setTimeout(() => (copyBtn.textContent = "Havolani nusxalash"), 2200);
+        } catch {
+          showToast("Havolani qo‘lda belgilab nusxalang");
+        }
+      }
+
+      lookBtn.addEventListener("click", () => {
+        const token = encodeName(currentName);
+        if (isServerMode() && !window.location.hostname.includes("googleusercontent")) {
+          window.history.pushState({}, "", `/${token}`);
+        } else {
+          window.location.hash = `#/${token}`;
+        }
+        updateView("intro");
+      });
+
+      againBtn.addEventListener("click", () => {
+        doneEl.classList.remove("show");
+        form.style.display = "flex";
+        cardSub.textContent = "Ism yozing — tabrik so‘zlari 3D archa va uning ismiga aylanadi";
+        whoInput.value = "";
+        errEl.textContent = "";
+        setShapeMode("tree");
+        whoInput.focus();
+      });
+
+      // Greeting Intro & Scene Handlers
+      openBtn.addEventListener("click", () => {
+        music.start();
+        sndBtn.setAttribute("aria-pressed", "true");
+        sndOnIcon.style.display = "block";
+        sndOffIcon.style.display = "none";
+        updateView("scene");
+        showCaption(particles[0]);
+      });
+
+      phaseBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedId = -1;
+          capEl.classList.remove("show");
+          hintEl.style.opacity = "1";
+          setShapeMode(btn.dataset.mode);
+        });
+      });
+
+      sndBtn.addEventListener("click", () => {
+        const on = music.toggle();
+        sndBtn.setAttribute("aria-pressed", String(on));
+        sndOnIcon.style.display = on ? "block" : "none";
+        sndOffIcon.style.display = on ? "none" : "block";
+      });
+
+      ownBtn.addEventListener("click", () => {
+        if (isServerMode() && !window.location.hostname.includes("googleusercontent")) {
+          window.history.pushState({}, "", "/");
+        } else {
+          window.location.hash = "";
+        }
+        doneEl.classList.remove("show");
+        form.style.display = "flex";
+        cardSub.textContent = "Ism yozing — tabrik so‘zlari 3D archa va uning ismiga aylanadi";
+        updateView("creator");
+      });
+
+      // Keyboard shortcut: Space cycles shape in scene mode
+      window.addEventListener("keydown", (e) => {
+        if (appView === "scene" && e.code === "Space") {
+          e.preventDefault();
+          const seq = ["tree", "swirl", "name"];
+          const next = seq[(seq.indexOf(shapeMode) + 1) % seq.length];
+          setShapeMode(next);
+        }
+      });
+
+      // Initial path/hash check
+      function handleHash() {
+        let token = "";
+        const h = window.location.hash;
+        if (h && h.startsWith("#/")) {
+          token = h.slice(2);
+        } else if (isServerMode() && window.location.pathname.length > 1) {
+          token = window.location.pathname.slice(1).split("/")[0];
+        }
+        if (token) {
+          const decoded = decodeName(token);
+          if (isValidName(decoded)) {
+            currentName = decoded;
+            rebuildNameTargets();
+            updateView("intro");
+            return;
+          }
+        }
+        updateView("creator");
+      }
+
+      window.addEventListener("hashchange", handleHash);
+      window.addEventListener("popstate", handleHash);
+      window.addEventListener("resize", () => {
+        resize();
+        targetZoom = appView === "creator" ? Math.min(0.95, Math.max(0.62, W / 860)) : Math.min(1.06, Math.max(0.66, W / 720));
+      });
+
+      resize();
+      initParticles();
+      handleHash();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
